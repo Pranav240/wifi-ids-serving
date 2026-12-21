@@ -1,0 +1,6 @@
+{
+  "seconds": 579,
+  "training_windows": 56188,
+  "epochs": 30,
+  "best_val_loss": 0.0706
+}
