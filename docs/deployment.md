@@ -1,7 +1,7 @@
 # Deployment on Google Cloud Run
 
-The CNN service from the `Dockerfile` has run as a private Cloud Run service since 2026-12-21. It is a demo: no users, not production, not managed ML. The
-broker, the dashboard and the A/B test stay on the laptop. `ops/check_cloud.py` tests it and saves `results/cloud_check.json`.
+**Removed on 2026-12-21: nothing is running now.** The CNN service from the `Dockerfile` was deployed as a private Cloud Run service on 2026-12-21. It was a
+demo: no users, not production, not managed ML. The broker, the dashboard and the A/B test stayed on the laptop. `ops/check_cloud.py` tested it and saved `results/cloud_check.json`.
 
 | Setting | Value | Why |
 |---|---|---|
@@ -12,7 +12,7 @@ broker, the dashboard and the A/B test stay on the laptop. `ops/check_cloud.py` 
 | Size | 1 CPU, 512 MiB, CPU only during requests | the container used about 52 MB in the local test |
 | Request timeout | 10 seconds | a request takes milliseconds |
 
-## Cost
+## Cost while it was deployed
 
 - **Running it:** within the free allowance at demo traffic (2 million requests, 180,000 vCPU-seconds and 360,000 GiB-seconds per month,
   [pricing](https://cloud.google.com/run/pricing)). The allowance is shared by all projects of the billing account.
@@ -48,4 +48,8 @@ gcloud run services delete wifi-ids-service --region asia-south1
 
 ```powershell
 gcloud artifacts repositories delete wifi-ids --location asia-south1
+```
+
+```powershell
+gcloud iam service-accounts delete wifi-ids-service@<project>.iam.gserviceaccount.com
 ```

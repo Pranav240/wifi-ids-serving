@@ -151,16 +151,16 @@ occur both as Kr00k and as Disas.
 
 ## Deployment
 
-The CNN service also runs privately on Google Cloud Run, as a demo without users: at most one instance, sign-in required, no cloud permissions
-([settings, cost and how to remove it](docs/deployment.md)). A check with 100 made-up windows per version, sent one at a time:
+The CNN service also ran privately on Google Cloud Run on 2026-12-21, as a demo without users: at most one instance, sign-in required, no cloud
+permissions ([settings and cost](docs/deployment.md)). It has been removed, so nothing is running now. A check with 100 made-up windows per version, sent one at a time:
 
-- Requests without a valid sign-in are refused.
-- float32 gave the same class as the laptop for 100 of 100 windows, INT8 for 98 of 100. Cloud Run's processor behaves like one without VNNI.
+- Requests without a valid sign-in were refused.
+- float32 gave the same class as the laptop for 100 of 100 windows, INT8 for 98 of 100. Cloud Run's processor behaved like one without VNNI.
 - A request took 74 ms (p50, float32), of which the model 0.3 ms. The rest is mostly the way from the laptop to the data centre. This is no speed test.
 
 ## What this does not show
 
-- **Not live and not production.** Recorded packets are replayed on one laptop that also runs the broker, the client and the service. The Cloud Run copy is a private demo that gets no traffic.
+- **Not live and not production.** Recorded packets are replayed on one laptop that also runs the broker, the client and the service. The Cloud Run copy was a private demo without traffic and has been removed.
 - **Not "at scale".** The client sends one request at a time, so nothing is said about many clients at once.
 - **One dataset, one recording setup, few devices.** Good scores here do not mean that attacks on another network would be found.
 - **Not real traffic proportions.** Common classes are capped, so accuracy would differ on real traffic, which is mostly Normal.
