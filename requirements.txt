@@ -1,0 +1,18 @@
+# Everything: batch processing, training, stream, dashboard and tests
+-r requirements-service.txt
+dask==2026.11.0
+distributed==2026.11.0
+pyarrow==26.0.1
+pandas==3.1.2
+psutil==7.2.2
+scikit-learn==1.10.0
+xgboost==3.4.1
+lightgbm==4.7.0
+tensorflow==2.21.0
+onnx==1.24.0
+tf2onnx==1.17.0
+skl2onnx==1.21.0
+onnxmltools==1.17.0
+confluent-kafka==2.16.2
+httpx==0.29.0
+pytest==9.2.0

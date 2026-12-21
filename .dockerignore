@@ -1,0 +1,6 @@
+*
+!src/
+!models/
+!requirements-service.txt
+models/native/
+**/__pycache__/
