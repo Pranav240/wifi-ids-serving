@@ -33,8 +33,11 @@ async function showStatus() {
   if ($("status").textContent !== text) $("status").textContent = text;
 }
 
+let drawn = null;
+
 function chart(points) {
-  const W = 820, H = 260, L = 48, R = 12, T = 12, B = 34, NS = "http://www.w3.org/2000/svg";
+  drawn = points;
+  const W = Math.max(300, $("chart").clientWidth), H = 260, L = 48, R = 12, T = 12, B = 34, NS = "http://www.w3.org/2000/svg";
   const names = ["champion", "challenger"];
   const top = Math.max(...points.flatMap((p) => names.map((v) => p[v]))) * 1.1;
   const raw = top / 4, mag = 10 ** Math.floor(Math.log10(raw));
@@ -90,6 +93,7 @@ async function showModel(model) {
   } catch (e) {
     $("outcome").textContent = "No result yet";
     $("explain").textContent = e.message === "no result yet" ? `The ${model} test has not been run.` : e.message;
+    drawn = null;
     $("summary").tBodies[0].replaceChildren(); $("chart").replaceChildren(); $("points").tBodies[0].replaceChildren();
   }
 }
@@ -99,6 +103,8 @@ $("picker").append(...MODELS.map((m) => {
   b.addEventListener("click", () => showModel(m));
   return b;
 }));
+let resizing;
+addEventListener("resize", () => { clearTimeout(resizing); resizing = setTimeout(() => drawn && chart(drawn), 150); });
 showModel(MODELS[0]);
 showStatus();
 setInterval(showStatus, 2000);

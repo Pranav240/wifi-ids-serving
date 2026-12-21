@@ -1,6 +1,6 @@
 """The web dashboard. Reads the live database while a replay runs and the committed results otherwise.
 
-    uvicorn src.dashboard:app --port 8080
+    uvicorn src.dashboard:app --port 8092
 """
 import json
 import os

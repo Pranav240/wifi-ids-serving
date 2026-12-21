@@ -37,4 +37,4 @@ th { font-weight: 500; color: var(--muted); font-size: 14px; }
 #tip { position: absolute; top: 8px; pointer-events: none; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; font-size: 13px; white-space: nowrap; }
 details { margin-top: 12px; }
 summary { cursor: pointer; color: var(--muted); font-size: 14px; }
-@media (max-width: 560px) { #summary { display: block; overflow-x: auto; } }
+@media (max-width: 560px) { #summary { display: block; overflow-x: auto; white-space: nowrap; font-size: 14px; } }

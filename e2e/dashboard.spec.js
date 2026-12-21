@@ -65,6 +65,8 @@ test("fits a phone screen", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByTestId("latency-chart").locator("svg")).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  const label = await page.getByTestId("latency-chart").locator("svg text").first().boundingBox();
+  expect(label.height).toBeGreaterThan(11);          // readable, not scaled down with the chart
 });
 
 test("without results it says so, and shows a replay while it runs", async ({ page }) => {
