@@ -94,7 +94,7 @@ BLOCKS = {f.__name__: f for f in (ab, ab_detail, speed, quality, batch, classes)
 
 def fill(text):
     for name, f in BLOCKS.items():
-        text, n = re.subn(rf"(<!-- {name} -->\n).*?(\n<!-- /{name} -->)", lambda m: m[1] + f() + m[2], text, flags=re.S)
+        text, n = re.subn(rf"(<!-- {name} -->\n)(?:.*?\n)?(<!-- /{name} -->)", lambda m: m[1] + f() + "\n" + m[2], text, flags=re.S)
         assert n == 1, f"README.md needs exactly one {name} block"
     return text
 
