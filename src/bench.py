@@ -73,6 +73,8 @@ def worker(name, kind, repeat, out):
             p = np.concatenate([predict(shape(X[i:i + 256])) for i in range(0, len(X), 256)]).argmax(1)
             row[f"accuracy_{cond}"] = float(accuracy_score(y, p))
             row[f"macro_f1_{cond}"] = float(f1_score(y, p, average="macro"))
+            far = ~np.load(DATA / "near.npy")                    # DEVIATIONS.md, A1
+            row[f"accuracy_{cond}_without_near_copies"] = float(accuracy_score(y[far], p[far]))
     json.dump(row, open(out, "w"))
 
 

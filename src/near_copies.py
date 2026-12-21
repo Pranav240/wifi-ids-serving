@@ -27,6 +27,7 @@ def main():
            "share": round(float(near.mean()), 4),
            "share_per_class": {c: round(float(near[y == i].mean()), 4) for i, c in enumerate(params["classes"])}}
     json.dump(out, open(RESULTS / "near_copies.json", "w"), indent=1)
+    np.save(DATA / "near.npy", near)
     print(json.dumps(out, indent=1))
 
 

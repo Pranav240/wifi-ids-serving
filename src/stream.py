@@ -44,7 +44,8 @@ def produce(model):
     from confluent_kafka import Producer
     from confluent_kafka.admin import AdminClient, NewTopic
     topic, X = f"windows-{model}", windows("test")
-    for f in AdminClient({"bootstrap.servers": BROKER}).create_topics([NewTopic(topic, 1, 1)]).values():
+    admin = AdminClient({"bootstrap.servers": BROKER})
+    for f in admin.create_topics([NewTopic(topic, 1, 1)]).values():
         f.result()                                    # fails if the topic exists: a replay is never mixed with another
     p = Producer({"bootstrap.servers": BROKER, "enable.idempotence": True, "linger.ms": 20})
     failed = []
