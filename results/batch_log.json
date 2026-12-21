@@ -1,0 +1,74 @@
+{
+  "ids": {
+    "seconds": 126.6,
+    "files": 745,
+    "files_read_now": 745,
+    "rows_read_now": 36962899,
+    "rows_kept_now": 36962587,
+    "main_process_peak_mb": 142,
+    "dask_workers_peak_mb": [
+      210,
+      204,
+      201
+    ]
+  },
+  "assign": {
+    "seconds": 78.2,
+    "packets": 36962587,
+    "windows": 3693849,
+    "packets_left_over": 24097,
+    "main_process_peak_mb": 1546,
+    "dask_workers_peak_mb": [
+      210,
+      204,
+      201
+    ]
+  },
+  "features": {
+    "seconds": 92.9,
+    "rows_used": 35328,
+    "features": 22,
+    "main_process_peak_mb": 1844,
+    "dask_workers_peak_mb": [
+      701,
+      689,
+      826
+    ]
+  },
+  "values": {
+    "seconds": 414.7,
+    "files": 745,
+    "files_read_now": 745,
+    "rows_read_now": 36962587,
+    "rows_kept_now": 36962587,
+    "main_process_peak_mb": 1844,
+    "dask_workers_peak_mb": [
+      701,
+      689,
+      826
+    ]
+  },
+  "windows": {
+    "seconds": 252.9,
+    "windows": 3693849,
+    "parquet_mb": 541,
+    "main_process_peak_mb": 1867,
+    "dask_workers_peak_mb": [
+      701,
+      689,
+      826
+    ]
+  },
+  "dedupe": {
+    "seconds": 62.9,
+    "windows": 3693849,
+    "distinct": 3192121,
+    "used": 100579,
+    "main_process_peak_mb": 3534,
+    "dask_workers_peak_mb": [
+      701,
+      689,
+      826
+    ]
+  }
+}

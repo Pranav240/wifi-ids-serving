@@ -1,0 +1,140 @@
+{
+  "windows": 3693849,
+  "distinct_windows": 3192121,
+  "classes_left_out": [
+    "SQL_Injection"
+  ],
+  "distinct_per_class_and_split": {
+    "(Re)Assoc": {
+      "train": 310,
+      "val": 70,
+      "test": 124
+    },
+    "Botnet": {
+      "train": 3634,
+      "val": 592,
+      "test": 1971
+    },
+    "Deauth": {
+      "train": 2382,
+      "val": 323,
+      "test": 880
+    },
+    "Disas": {
+      "train": 4398,
+      "val": 919,
+      "test": 2393
+    },
+    "Evil_Twin": {
+      "train": 7175,
+      "val": 670,
+      "test": 3205
+    },
+    "Kr00k": {
+      "train": 12469,
+      "val": 1736,
+      "test": 6084
+    },
+    "Krack": {
+      "train": 2953,
+      "val": 419,
+      "test": 1567
+    },
+    "Malware": {
+      "train": 8385,
+      "val": 1276,
+      "test": 3737
+    },
+    "Normal": {
+      "train": 1631718,
+      "val": 268778,
+      "test": 804553
+    },
+    "SQL_Injection": {
+      "train": 46,
+      "val": 14,
+      "test": 13
+    },
+    "SSDP": {
+      "train": 255939,
+      "val": 33839,
+      "test": 93767
+    },
+    "SSH": {
+      "train": 511,
+      "val": 20,
+      "test": 225
+    },
+    "Website_spoofing": {
+      "train": 22455,
+      "val": 3048,
+      "test": 9523
+    }
+  },
+  "used_per_class_and_split": {
+    "(Re)Assoc": {
+      "test": 124,
+      "train": 310,
+      "val": 70
+    },
+    "Botnet": {
+      "test": 1971,
+      "train": 3634,
+      "val": 592
+    },
+    "Deauth": {
+      "test": 880,
+      "train": 2382,
+      "val": 323
+    },
+    "Disas": {
+      "test": 2393,
+      "train": 4398,
+      "val": 919
+    },
+    "Evil_Twin": {
+      "test": 3205,
+      "train": 7000,
+      "val": 670
+    },
+    "Kr00k": {
+      "test": 5000,
+      "train": 7000,
+      "val": 1500
+    },
+    "Krack": {
+      "test": 1567,
+      "train": 2953,
+      "val": 419
+    },
+    "Malware": {
+      "test": 3737,
+      "train": 7000,
+      "val": 1276
+    },
+    "Normal": {
+      "test": 5000,
+      "train": 7000,
+      "val": 1500
+    },
+    "SSDP": {
+      "test": 5000,
+      "train": 7000,
+      "val": 1500
+    },
+    "SSH": {
+      "test": 225,
+      "train": 511,
+      "val": 20
+    },
+    "Website_spoofing": {
+      "test": 5000,
+      "train": 7000,
+      "val": 1500
+    }
+  },
+  "windows_with_more_than_one_label": 8,
+  "most_common_shared_labels": {
+    "Disas / Kr00k": 8
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "train": 56188,
+  "val": 10289,
+  "test": 34102,
+  "copies_of_training_in_val_or_test": 0,
+  "blocks_in_two_splits": 0,
+  "removed_after_filling_blanks": 0,
+  "test_windows_per_class": {
+    "(Re)Assoc": 124,
+    "Botnet": 1971,
+    "Deauth": 880,
+    "Disas": 2393,
+    "Evil_Twin": 3205,
+    "Kr00k": 5000,
+    "Krack": 1567,
+    "Malware": 3737,
+    "Normal": 5000,
+    "SSDP": 5000,
+    "SSH": 225,
+    "Website_spoofing": 5000
+  }
+}

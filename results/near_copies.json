@@ -1,0 +1,23 @@
+{
+ "ignored_features": [
+  "wlan.seq",
+  "radiotap.dbm_antsignal"
+ ],
+ "test_windows": 34102,
+ "near_copies": 15229,
+ "share": 0.4466,
+ "share_per_class": {
+  "(Re)Assoc": 0.5887,
+  "Botnet": 0.0,
+  "Deauth": 0.5773,
+  "Disas": 0.7,
+  "Evil_Twin": 0.0193,
+  "Kr00k": 0.6482,
+  "Krack": 0.1895,
+  "Malware": 0.0,
+  "Normal": 0.2416,
+  "SSDP": 0.9678,
+  "SSH": 0.0,
+  "Website_spoofing": 0.6652
+ }
+}
