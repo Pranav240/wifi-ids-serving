@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Model service A/B test</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Normal or INT8 model?</h1>
+    <p>A/B test on replayed AWID3 packet windows, on one laptop. No live users.</p>
+  </header>
+
+  <section aria-labelledby="h-status">
+    <h2 id="h-status">Stream</h2>
+    <p id="status" role="status" data-testid="stream-status">Loading…</p>
+  </section>
+
+  <div class="picker" role="group" aria-label="Model" id="picker"></div>
+
+  <section aria-labelledby="h-result">
+    <h2 id="h-result">Result</h2>
+    <p id="outcome" data-testid="outcome">Loading…</p>
+    <p id="explain"></p>
+    <table id="summary" data-testid="summary">
+      <thead><tr><th scope="col">Version</th><th scope="col">Windows</th><th scope="col">p50 request</th><th scope="col">p95 request</th><th scope="col">Accuracy</th><th scope="col">Macro-F1</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section aria-labelledby="h-chart">
+    <h2 id="h-chart">Request latency during the replay</h2>
+    <p class="legend"><span><i class="key champion"></i>Champion (float32)</span><span><i class="key challenger"></i>Challenger (INT8)</span></p>
+    <div id="chart" data-testid="latency-chart"></div>
+    <details><summary>Show as table</summary><table id="points"><thead><tr><th scope="col">Part of the replay</th><th scope="col">Champion p50 (ms)</th><th scope="col">Challenger p50 (ms)</th></tr></thead><tbody></tbody></table></details>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>

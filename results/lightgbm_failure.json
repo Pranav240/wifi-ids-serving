@@ -1,0 +1,72 @@
+{
+ "rounds_asked": 300,
+ "rounds_built": 159,
+ "by_rounds": [
+  {
+   "rounds": 5,
+   "val_accuracy": 0.977,
+   "val_log_loss": 0.6469,
+   "largest_raw_score": 5.988053024750818
+  },
+  {
+   "rounds": 10,
+   "val_accuracy": 0.9819,
+   "val_log_loss": 0.2965,
+   "largest_raw_score": 11.634640758070304
+  },
+  {
+   "rounds": 20,
+   "val_accuracy": 0.9857,
+   "val_log_loss": 0.0999,
+   "largest_raw_score": 12.554663538630036
+  },
+  {
+   "rounds": 30,
+   "val_accuracy": 0.9877,
+   "val_log_loss": 0.0689,
+   "largest_raw_score": 165.79112310568107
+  },
+  {
+   "rounds": 40,
+   "val_accuracy": 0.9849,
+   "val_log_loss": 0.1594,
+   "largest_raw_score": 11954.528130492043
+  },
+  {
+   "rounds": 60,
+   "val_accuracy": 0.9559,
+   "val_log_loss": 0.9548,
+   "largest_raw_score": 93095.3402822795
+  },
+  {
+   "rounds": 80,
+   "val_accuracy": 0.945,
+   "val_log_loss": 1.3424,
+   "largest_raw_score": 107257.64918553927
+  },
+  {
+   "rounds": 100,
+   "val_accuracy": 0.94,
+   "val_log_loss": 1.5293,
+   "largest_raw_score": 163373.51235906547
+  },
+  {
+   "rounds": 120,
+   "val_accuracy": 0.9399,
+   "val_log_loss": 1.5482,
+   "largest_raw_score": 164661.64651319262
+  },
+  {
+   "rounds": 140,
+   "val_accuracy": 0.9339,
+   "val_log_loss": 1.8047,
+   "largest_raw_score": 170309.24302495067
+  },
+  {
+   "rounds": 159,
+   "val_accuracy": 0.1808,
+   "val_log_loss": 28.295,
+   "largest_raw_score": 7026054.051923324
+  }
+ ]
+}

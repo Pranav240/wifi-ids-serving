@@ -1,0 +1,26 @@
+{
+  "Deauth": {
+    "packets": 150000,
+    "stream_windows": 14970,
+    "found_in_batch": 14970,
+    "identical": 14970
+  },
+  "Kr00k": {
+    "packets": 149999,
+    "stream_windows": 14987,
+    "found_in_batch": 14987,
+    "identical": 14987
+  },
+  "SSDP": {
+    "packets": 150000,
+    "stream_windows": 14984,
+    "found_in_batch": 14984,
+    "identical": 14984
+  },
+  "SQL_Injection": {
+    "packets": 150000,
+    "stream_windows": 14972,
+    "found_in_batch": 14972,
+    "identical": 14972
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "CNN": {
+    "largest_probability_difference": 2.950429916381836e-06,
+    "same_class": 1.0,
+    "onnx_kb": 154,
+    "int8_kb": 62,
+    "passed": true
+  },
+  "LSTM": {
+    "largest_probability_difference": 1.3113021850585938e-06,
+    "same_class": 1.0,
+    "onnx_kb": 110,
+    "int8_kb": 38,
+    "passed": true
+  },
+  "Transformer": {
+    "largest_probability_difference": 2.6226043701171875e-06,
+    "same_class": 1.0,
+    "onnx_kb": 454,
+    "int8_kb": 185,
+    "passed": true
+  },
+  "RandomForest": {
+    "largest_probability_difference": 4.5232219803015283e-07,
+    "same_class": 1.0,
+    "onnx_kb": 161466,
+    "passed": true
+  },
+  "XGBoost": {
+    "largest_probability_difference": 2.205371856689453e-06,
+    "same_class": 1.0,
+    "onnx_kb": 8981,
+    "passed": true
+  },
+  "LightGBM": {
+    "largest_probability_difference": 1.8831032234473345e-46,
+    "same_class": 1.0,
+    "onnx_kb": 6292,
+    "passed": true
+  },
+  "DecisionTree": {
+    "largest_probability_difference": 2.8899221682365805e-08,
+    "same_class": 1.0,
+    "onnx_kb": 571,
+    "passed": true
+  }
+}

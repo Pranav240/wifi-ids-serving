@@ -1,0 +1,84 @@
+# Tests on every pull request. No secrets and no AWID3 data: tests that need the data skip themselves.
+# Actions are pinned to commit SHAs.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: ["feat/**"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: "0.11.24"
+      - name: Unit tests
+        run: |
+          uv venv --python 3.13
+          uv pip install -r requirements.txt
+          uv run --no-project python -m pytest -q -rs
+
+  playwright:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: "0.11.24"
+      - name: Install
+        run: |
+          uv venv --python 3.13
+          uv pip install -r requirements-service.txt
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: Dashboard end to end
+        env:
+          PYTHON: .venv/bin/python
+        run: |
+          npm run test:e2e
+          node -e '
+            const s = JSON.parse(require("fs").readFileSync("e2e/.results/report.json", "utf8")).stats;
+            const line = `Playwright: ${s.expected} passed, ${s.unexpected} failed, ${s.flaky} flaky, ${s.skipped} skipped`;
+            require("fs").appendFileSync(process.env.GITHUB_STEP_SUMMARY, line + "\n");
+            console.log(line);
+            if (s.unexpected || s.skipped || s.expected < 9) process.exit(1);
+          '
+      - name: Keep the report on failure
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-report
+          path: e2e/.results
+          retention-days: 7
+
+  container:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build, start and ask for health
+        run: |
+          docker build -q -t service .
+          docker run -d --name service-test -p 8000:8000 --read-only --cap-drop ALL service
+          curl --fail --silent --show-error --retry 20 --retry-delay 1 --retry-all-errors http://127.0.0.1:8000/health

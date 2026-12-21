@@ -1,0 +1,31 @@
+{
+ "date": "2026-12-21",
+ "windows_per_version": 100,
+ "windows": "made up, not from AWID3",
+ "refused": {
+  "no sign-in, health": 403,
+  "no sign-in, prediction": 403,
+  "wrong sign-in": 401
+ },
+ "first_signed_in_request_ms": 56,
+ "metrics_status": 404,
+ "bad_window_status": 422,
+ "champion": {
+  "failed": 0,
+  "same_class_as_local": 100,
+  "largest_probability_difference": 1e-06,
+  "p50_ms": 74.0,
+  "p95_ms": 120.3,
+  "model_p50_ms": 0.305,
+  "classes_seen": 6
+ },
+ "challenger": {
+  "failed": 0,
+  "same_class_as_local": 98,
+  "largest_probability_difference": 0.168627,
+  "p50_ms": 67.1,
+  "p95_ms": 278.4,
+  "model_p50_ms": 0.375,
+  "classes_seen": 5
+ }
+}
