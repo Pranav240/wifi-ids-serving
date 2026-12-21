@@ -5,24 +5,13 @@ import os
 os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "2")
 import numpy as np
 import onnx
-import onnxruntime as ort
 from onnxruntime.quantization import (CalibrationDataReader, CalibrationMethod, QuantFormat, QuantType,
                                       quantize_dynamic, quantize_static)
 from onnxruntime.quantization.shape_inference import quant_pre_process
 
+from src.runtime import probabilities, session
+
 OPSET = 17
-
-
-def session(path, threads=1):
-    o = ort.SessionOptions()
-    o.intra_op_num_threads, o.inter_op_num_threads = threads, 1
-    return ort.InferenceSession(str(path), o, providers=["CPUExecutionProvider"])
-
-
-def probabilities(sess, X):
-    """Class probabilities as an array, whatever the converter named its outputs."""
-    out = sess.run([sess.get_outputs()[-1].name], {sess.get_inputs()[0].name: X})[0]
-    return np.asarray(out, np.float32)
 
 
 def net_to_onnx(model, path, window, n_features):
@@ -76,3 +65,45 @@ def to_int8(kind, fp32, int8, X_calibration):
     else:
         quantize_dynamic(ready, str(int8), weight_type=QuantType.QInt8, per_channel=True)
     os.remove(ready)
+
+
+def main():
+    """Export every trained model and check it against the original on the test set."""
+    import json
+    import pickle
+
+    from src.config import DATA, MODELS, NETS, RESULTS, SEED, TREES, WINDOW
+    from src.train import load
+    Z, _ = load("test")
+    train, _ = load("train")
+    calibration = train[np.random.default_rng(SEED).choice(len(train), 500, replace=False)]
+    path = RESULTS / "export.json"
+    report = json.load(open(path)) if path.exists() else {}
+    for name in NETS + TREES:
+        out = MODELS / f"{name}_fp32.onnx"
+        if name in NETS:
+            import tensorflow as tf
+            model = tf.keras.models.load_model(MODELS / "native" / f"{name}.keras", compile=False)
+            net_to_onnx(model, out, WINDOW, Z.shape[2])
+            to_int8(name, out, MODELS / f"{name}_int8.onnx", calibration)
+            X, original = Z, model.predict(Z, batch_size=512, verbose=0)
+        else:
+            out = MODELS / "native" / f"{name}.onnx"      # too large or not needed by the service
+            model = pickle.load(open(MODELS / "native" / f"{name}.pkl", "rb"))
+            X = Z.reshape(len(Z), -1)
+            tree_to_onnx(model, name, out, X.shape[1])
+            original = model.predict_proba(X)
+        s = session(out, threads=0)
+        got = np.concatenate([probabilities(s, X[i:i + 1000]) for i in range(0, len(X), 1000)])
+        report[name] = {"largest_probability_difference": float(np.abs(got - original).max()),
+                        "same_class": float((got.argmax(1) == original.argmax(1)).mean()),
+                        "onnx_kb": round(out.stat().st_size / 1024)}
+        if name in NETS:
+            report[name]["int8_kb"] = round((MODELS / f"{name}_int8.onnx").stat().st_size / 1024)
+        report[name]["passed"] = report[name]["largest_probability_difference"] < 0.001
+        json.dump(report, open(path, "w"), indent=2)
+        print(name, report[name], flush=True)
+
+
+if __name__ == "__main__":
+    main()
