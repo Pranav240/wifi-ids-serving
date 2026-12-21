@@ -76,7 +76,7 @@ windows per second for batches of 64. No network, no web server.
 
 - **ONNX Runtime was the real gain**, not INT8: 3 to 13 times faster than Keras and over 100 times faster than scikit-learn's Random Forest for one window. For batches this does not
   always hold: Keras is faster for the CNN.
-- **INT8 is slower for single windows on all three networks.** It gives more windows per second in batches for the LSTM and the Transformer.
+- **INT8 is slower for single windows on all three networks.** It gives more windows per second in batches for the LSTM and the Transformer, but **at a price: their accuracy falls in batches** (next section).
 - **ONNX needs more memory for the Random Forest,** about 2 GB at its peak.
 
 ## Accuracy
@@ -97,6 +97,16 @@ On all 34,102 test windows. *Noisy* adds the paper's test noise. One training ru
 | LightGBM | ONNX float32 | 18.41% | 0.076 | 13.56% | 19.71% | 0.100 |
 | Decision Tree | ONNX float32 | 97.02% | 0.964 | 95.38% | 59.41% | 0.560 |
 <!-- /quality -->
+
+### INT8 is fragile
+
+Found after the A/B tests, on random test windows. The float32 models show none of this.
+
+- **Batches:** the INT8 LSTM and Transformer set their number range from the whole batch. One at a time they reach 98.3% and 98.5%, in shuffled
+  batches of 64 96.6% and 96.9%, in batches of 1,000 only 90.3% and 90.2%. The CNN has a fixed range and does not change. The INT8 values
+  of the LSTM and the Transformer in the table above hold only for its batches (256 windows in file order).
+- **Processors:** without the VNNI instructions that this laptop has, the same INT8 files can answer differently. The accuracy of the LSTM falls from 98.4% to 98.1%, that of
+  the Transformer from 98.6% to 97.8% (3,000 windows, emulated processor). The CNN's answers stay the same.
 
 ## Data: 37 million packets with Dask
 
@@ -139,13 +149,22 @@ capture, the same Python code can build windows in the batch and in the stream, 
 SQL_Injection had too few distinct windows (73) and was left out. No window had mostly Rogue_AP packets, so that class is missing too. 8 windows
 occur both as Kr00k and as Disas.
 
+## Deployment
+
+The CNN service also runs privately on Google Cloud Run, as a demo without users: at most one instance, sign-in required, no cloud permissions
+([settings, cost and how to remove it](docs/deployment.md)). A check with 100 made-up windows per version, sent one at a time:
+
+- Requests without a valid sign-in are refused.
+- float32 gave the same class as the laptop for 100 of 100 windows, INT8 for 98 of 100. Cloud Run's processor behaves like one without VNNI.
+- A request took 74 ms (p50, float32), of which the model 0.3 ms. The rest is mostly the way from the laptop to the data centre. This is no speed test.
+
 ## What this does not show
 
-- **Not live and not production.** Recorded packets are replayed on one laptop that also runs the broker, the client and the service. Nothing is deployed.
+- **Not live and not production.** Recorded packets are replayed on one laptop that also runs the broker, the client and the service. The Cloud Run copy is a private demo that gets no traffic.
 - **Not "at scale".** The client sends one request at a time, so nothing is said about many clients at once.
 - **One dataset, one recording setup, few devices.** Good scores here do not mean that attacks on another network would be found.
 - **Not real traffic proportions.** Common classes are capped, so accuracy would differ on real traffic, which is mostly Normal.
-- **Other hardware may differ.** INT8 can pay off on other processors or with larger models.
+- **The A/B result holds for this laptop.** The tests were not repeated on other processors, and INT8 can pay off on other processors or with larger models.
 - **No model is shown to be better than another.** There is one training run each.
 
 ## How it works
@@ -212,4 +231,4 @@ $env:METRICS_ENABLED = "1"
 docker compose -f ops/docker-compose.yml --profile monitoring up -d
 ```
 
-Then open http://localhost:3001/d/model-service. A deployment has only been [proposed](docs/deployment-proposal.md), not done.
+Then open http://localhost:3001/d/model-service.

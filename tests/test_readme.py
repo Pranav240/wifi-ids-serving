@@ -42,3 +42,23 @@ def test_claims_about_speed_match_the_results():
     assert all(1 <= round((load(f"ab_{m}.json")["latency_ratio_p50"] - 1) * 100) <= 2 for m in nets)
     export = load("export.json")
     assert all(export[m]["int8_kb"] < export[m]["onnx_kb"] / 2 for m in nets)
+
+
+def test_claims_about_int8_and_the_cloud_match_the_results():
+    text = " ".join((ROOT / "README.md").read_text(encoding="utf-8").split())
+    models, cloud = load("int8_cpu.json")["models"], load("cloud_check.json")
+    size = lambda b: [models[m]["laptop_accuracy_by_batch_size"]["int8"][b] * 100 for m in ("LSTM", "Transformer")]
+    one = lambda m: models[m]["one_at_a_time"]
+    for part in ("One at a time they reach {:.1f}% and {:.1f}%".format(*size("1")),
+                 "batches of 64 {:.1f}% and {:.1f}%".format(*size("64")),
+                 "batches of 1,000 only {:.1f}% and {:.1f}%".format(*size("1000")),
+                 *("from {:.1f}% to {:.1f}%".format(one(m)["int8_laptop"]["accuracy"] * 100, one(m)["int8_no_vnni"]["accuracy"] * 100)
+                   for m in ("LSTM", "Transformer")),
+                 f"the laptop for {cloud['champion']['same_class_as_local']} of 100 windows, INT8 for {cloud['challenger']['same_class_as_local']} of 100",
+                 f"A request took {cloud['champion']['p50_ms']:.0f} ms (p50, float32), of which the model {cloud['champion']['model_p50_ms']:.1f} ms"):
+        assert part in text, part
+    assert one("CNN")["different_class"] == 0 and len(set(models["CNN"]["laptop_accuracy_by_batch_size"]["int8"].values())) == 1
+    assert all(len(set(m["laptop_accuracy_by_batch_size"]["fp32"].values())) == 1 for m in models.values())
+    assert (one("LSTM")["different_class"], one("Transformer")["different_class"]) == (16, 34)
+    assert set(cloud["refused"].values()) <= {401, 403} and cloud["windows_per_version"] == 100
+    assert cloud["champion"]["failed"] == cloud["challenger"]["failed"] == 0

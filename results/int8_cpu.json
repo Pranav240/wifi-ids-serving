@@ -1,0 +1,103 @@
+{
+ "windows_emulated": 3000,
+ "windows_batch_check": 10000,
+ "processor": "emulated Haswell (AVX2, no VNNI)",
+ "models": {
+  "CNN": {
+   "one_at_a_time": {
+    "float32_laptop": {
+     "accuracy": 0.9863333333333333,
+     "macro_f1": 0.9820297138197881
+    },
+    "int8_laptop": {
+     "accuracy": 0.982,
+     "macro_f1": 0.9778248441284522
+    },
+    "int8_no_vnni": {
+     "accuracy": 0.982,
+     "macro_f1": 0.9778248441284522
+    },
+    "different_class": 0,
+    "largest_probability_difference": 0.0
+   },
+   "laptop_accuracy_by_batch_size": {
+    "fp32": {
+     "1": 0.9849,
+     "64": 0.9849,
+     "1000": 0.9849,
+     "10000": 0.9849
+    },
+    "int8": {
+     "1": 0.9816,
+     "64": 0.9816,
+     "1000": 0.9816,
+     "10000": 0.9816
+    }
+   }
+  },
+  "LSTM": {
+   "one_at_a_time": {
+    "float32_laptop": {
+     "accuracy": 0.9836666666666667,
+     "macro_f1": 0.9784397499664728
+    },
+    "int8_laptop": {
+     "accuracy": 0.984,
+     "macro_f1": 0.9786932264911833
+    },
+    "int8_no_vnni": {
+     "accuracy": 0.9813333333333333,
+     "macro_f1": 0.9763036554324156
+    },
+    "different_class": 16,
+    "largest_probability_difference": 0.9294198751449585
+   },
+   "laptop_accuracy_by_batch_size": {
+    "fp32": {
+     "1": 0.9828,
+     "64": 0.9828,
+     "1000": 0.9828,
+     "10000": 0.9828
+    },
+    "int8": {
+     "1": 0.9829,
+     "64": 0.9657,
+     "1000": 0.9035,
+     "10000": 0.933
+    }
+   }
+  },
+  "Transformer": {
+   "one_at_a_time": {
+    "float32_laptop": {
+     "accuracy": 0.9853333333333333,
+     "macro_f1": 0.9814500481410205
+    },
+    "int8_laptop": {
+     "accuracy": 0.9856666666666667,
+     "macro_f1": 0.9818324078353641
+    },
+    "int8_no_vnni": {
+     "accuracy": 0.978,
+     "macro_f1": 0.9747807569389867
+    },
+    "different_class": 34,
+    "largest_probability_difference": 0.9061009287834167
+   },
+   "laptop_accuracy_by_batch_size": {
+    "fp32": {
+     "1": 0.9853,
+     "64": 0.9853,
+     "1000": 0.9853,
+     "10000": 0.9853
+    },
+    "int8": {
+     "1": 0.9853,
+     "64": 0.969,
+     "1000": 0.9024,
+     "10000": 0.937
+    }
+   }
+  }
+ }
+}
